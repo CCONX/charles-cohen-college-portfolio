@@ -1,8 +1,8 @@
 # Charles Cohne College Portfolio
 
-## CS 250 - Software Development Lifecycle
+# CS 250 - Software Development Lifecycle
 
-### Sprint Review and Retrospective Submission
+## Sprint Review and Retrospective Submission
 
 **Repository:** https://github.com/CCONX/charles-cohne-college-portfolio  
 **Collaborator Invite Link:** https://github.com/CCONX/charles-cohne-college-portfolio/invitations (pending dantzlerd)
@@ -16,7 +16,7 @@ This portfolio artifact contains the Sprint Review and Retrospective deliverable
 
 ---
 
-# Portfolio Reflection
+## Portfolio Reflection
 
 ## Essential Questions
 
@@ -34,7 +34,7 @@ A good team member communicates proactively with clear, respectful updates; shar
 
 ---
 
-## CS 255 - System Analysis and Design
+# CS 255 - System Analysis and Design
 
 ### Reflection – DriverPass Projects
 ### Summary of the DriverPass Project  
@@ -51,3 +51,26 @@ I focused on what the client emphasized—flexibility in scheduling, accurate tr
 
 ### My Approach to Designing Software  
 I start by understanding the problem domain, then break it down into smaller functional pieces. I rely on diagrams, use cases, and iterative refinement to make sure the design stays aligned with user goals. In the future, I plan to use more structured techniques like user stories, activity flows, and early prototyping to validate designs before development begins.
+
+---
+
+# CS 300 - Analysis and Design
+
+## Portfolio Reflection 
+
+### Essential Questions
+
+### What was the problem you were solving in the projects for this course?
+The problem was helping ABCU academic advisors quickly access and organize computer science course information. Advisors needed to (1) print all courses in alphanumeric order by course number, and (2) look up an individual course and see its title and prerequisites. The data lived in a CSV file, so the challenge was importing it, storing it efficiently, and making both operations fast and reliable.
+
+### How did you approach the problem? Consider why data structures are important to understand.
+I approached it by first designing pseudocode for three different data structures — vector, hash table, and binary search tree — then implementing the vector version in working C++ code. Data structures matter because they directly determine how fast your program runs and how much memory it uses. A vector gives you simple, contiguous storage but O(n) search; a hash table gives O(1) average lookup but no natural ordering; a BST gives O(log n) lookup and naturally sorted output. Understanding these trade-offs lets you pick the right tool for the job rather than forcing one structure to do everything.
+
+### How did you overcome any roadblocks you encountered while going through the activities or project?
+One roadblock was handling CSV parsing robustly — courses with no prerequisites still had trailing commas, and empty fields had to be skipped so they weren't stored as bogus prerequisites. I solved this by writing a `trim()` helper and skipping empty fields during parsing. Another was making course lookups case-insensitive so advisors could type "cscI300" or "CSCI300" and get the same result. I handled that with an `equalsIgnoreCase()` comparison. The pseudocode milestones also helped me catch design issues — like validating that every prerequisite actually exists in the file — before I wrote real code.
+
+### How has your work on this project expanded your approach to designing software and developing programs?
+It taught me to design before coding. Writing pseudocode for three data structures forced me to think through edge cases — empty files, missing prerequisites, duplicate course numbers — before I ever compiled. It also showed me the value of Big O analysis: instead of guessing which structure would be fastest, I could compare them mathematically. Now I start every project by asking what operations will be most frequent and choosing a data structure that optimizes for those operations.
+
+### How has your work on this project evolved the way you write programs that are maintainable, readable, and adaptable?
+I now write more modular code with single-responsibility functions — one function to parse CSV, one to load, one to sort, one to print, one to search. I use descriptive variable names (`courseList`, `dataLoaded`, `courseNumber`) and comments that explain why something is done, not just what. I also separate data loading from the menu loop so the program can reload data without restarting, and I validate input at every step (file open, malformed lines, invalid menu choices) so failures are graceful rather than cryptic crashes.
